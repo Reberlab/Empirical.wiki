@@ -5,6 +5,7 @@ Empirical is a Django based project to facilitate online data collection for con
 The Empirical/Django layer sits between web pages (HTML5) and a database that holds experimental details and stores data.
 
 To build a 'development' server to test, explore and expand on what we've done with Empirical, you'll need:
+
 1. A good Python IDE environment.  We like PyCharm a lot due to it's easy ability to guide syntax and help debug code written in python, html, css, javascript and django's own template language fairly seamlessly.  It also installs Django with the needed addons easily (sqlite, development web server).
 
 2. A local copy (clone) of the repository here.
