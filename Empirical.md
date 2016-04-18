@@ -41,7 +41,7 @@ In addition, for traditional laboratory research, we rely entirely on Methods de
 
 The permanence of data collection also provides a unique resource for exposing data processing and handling from pilot data through published results.  Inclusion/exclusion criteria, data transformation and statistical models can all be made public.  This potentially greatly improves on best current practice of providing external access to already processed data.
 
-####### Future Development Directions 
+###### Future Development Directions 
 
 Things not currently build into Empirical that would likely need to be:
 *A system for app development, including version control and dependencies (especially for some general purpose .js functions we have build).  Storing the source code for the apps when experiments are run is probably another good piece of transparency.
