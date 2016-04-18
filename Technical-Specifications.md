@@ -1,27 +1,29 @@
 Most of the interactions with Empirical are via the ‘exp’ app within Django.  Django parses URLs and renders ‘views’ built from the db.  The urls.py file defines the types of interactions that are available.  The exp/urls.py file:
 
-`urlpatterns = [
-   url(r'^$',views.index,name='exp_index'),
-   url(r'^group/(?P<groupToken>[0-9a-z]+)', views.get_session, name='get_session'),
-   url(r'^group/(?P<groupToken>[0-9a-z]+)/(?P<workerId>[0-9a-z])', views.get_session, 
-name='get_session'),
-   url(r'^start/(?P<sessionToken>[0-9a-z]+)', views.start, name='start_exp'),
-   url(r'^consent/(?P<sessionToken>[0-9a-z]+)', views.get_consent, name='get_consent'),
-   url(r'^report/(?P<sessionToken>[0-9a-z]+)', views.report, name='report_exp'),
-   url(r'^experiment/(?P<sessionToken>[0-9a-z]+)', views.experiment, 
-name='display_exp_info'),
-   url(r'^tokens/(?P<sessionToken>[a-z0-9]+)', views.make_link_tokens, 
-name='exp_tokens'),
-   url(r'^config/(?P<sessionToken>[a-z0-9]+)', views.show_config, name='display_config'),
-   url(r'^data/(?P<sessionToken>[0-9a-z]+)$', views.show_data, name='display_data'),
-   url(r'^data/(?P<sessionToken>[0-9a-z]+)/(?P<pkid>[0-9]+)$', views.show_data, 
-name='display_data'),
-   url(r'^data/(?P<sessionToken>[0-9a-z]+)/(?P<pkid>[0-9]+)/file$', views.one_data_file, 
-name='one_data_file'),
-   url(r'^status/(?P<sessionToken>[0-9a-z]+)$', views.return_status, name='show_status'),
-   url(r'^download/(?P<sessionToken>[0-9a-z]+)$', views.download_data, name='download'),
-   url(r'^study/', views.studies, name='study_index'),
-]`
+`urlpatterns = [`
+   `url(r'^$',views.index,name='exp_index'),`
+   `url(r'^group/(?P<groupToken>[0-9a-z]+)', views.get_session, name='get_session'),`
+   `url(r'^group/(?P<groupToken>[0-9a-z]+)/(?P<workerId>[0-9a-z])', views.get_session, `
+`name='get_session'),`
+   `url(r'^start/(?P<sessionToken>[0-9a-z]+)', views.start, name='start_exp'),`
+   `url(r'^consent/(?P<sessionToken>[0-9a-z]+)', views.get_consent, name='get_consent'),`
+   `url(r'^report/(?P<sessionToken>[0-9a-z]+)', views.report, name='report_exp'),`
+   `url(r'^experiment/(?P<sessionToken>[0-9a-z]+)', views.experiment, `
+`name='display_exp_info'),`
+   `url(r'^tokens/(?P<sessionToken>[a-z0-9]+)', views.make_link_tokens, `
+`name='exp_tokens'),`
+   `url(r'^config/(?P<sessionToken>[a-z0-9]+)', views.show_config, name='display_config'),`
+   `url(r'^data/(?P<sessionToken>[0-9a-z]+)$', views.show_data, name='display_data'),`
+   `url(r'^data/(?P<sessionToken>[0-9a-z]+)/(?P<pkid>[0-9]+)$', views.show_data, `
+`name='display_data'),`
+   `url(r'^data/(?P<sessionToken>[0-9a-z]+)/(?P<pkid>[0-9]+)/file$', views.one_data_file, `
+`name='one_data_file'),`
+   `url(r'^status/(?P<sessionToken>[0-9a-z]+)$', views.return_status, name='show_status'),`
+   `url(r'^download/(?P<sessionToken>[0-9a-z]+)$', views.download_data, name='download'),`
+   `url(r'^study/', views.studies, name='study_index'),`
+`]`
+
+
 
 Some of the URLs are rendered as HTML pages that it is expected that experimenters will browse when setting up, reviewing experiment designs: experiment, tokens, data, download, study.  These all require a user to be logged in to empirical for the views to be rendered.
 
