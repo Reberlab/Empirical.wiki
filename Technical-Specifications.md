@@ -25,7 +25,6 @@ name='one_data_file'),
 ]  
 ```
 
-
 Some of the URLs are rendered as HTML pages that it is expected that experimenters will browse when setting up, reviewing experiment designs: experiment, tokens, data, download, study.  These all require a user to be logged in to empirical for the views to be rendered.
 
 The other URLs are expected to be used from experiment apps (e.g., server.js) to retrieve configuration information and upload data: group, start, consent, status, report
@@ -37,19 +36,15 @@ This returns a view to the main page
 
 Note: that the workerId is technically optional (the URL will match) although it’s probably a bad idea to use this bad idea to use this option without the workerId because every URL refresh will use up a sessionToken in the group, meaning you’ll run out.
 
-`/exp/start/012abc` 012abs is a sessionToken that indicates that a participant has started the experiment. This view adds a ‘start’ event for this sessionToken in the datalog and returns the cfg file associated with that session.  This view is essentially mandatory as the first thing an exp app needs to do on launch.
+`/exp/start/012abc` 012abs is a sessionToken that indicates that a participant has started the experiment. This view adds a ‘start’ event for this sessionToken in the datalog and returns the cfg file associated with that session. This view is essentially mandatory as the first thing an exp app needs to do on launch.
 
 `/exp/consent/012abc`
-The consent view returns the JSON formatted consent information associated with the Study associated with the 
-session token (via the token creation event)
+The consent view returns the JSON formatted consent information associated with the Study associated with the session token (via the token creation event)
 
 `/exp/status/012abc`
-The status view returns the last status event associated with the sessiontoken in the db. The intended use is for  
-apps to periodically update status while running to allow for restarts or multi-session events.  No processing of the status information is done server side so this can be used flexibly.  Note that this is the only method an app (or any non-logged in user) can retrieve arbitrary data from the db and may reflect a security hole in some
-circumstances (i.e., no participant or private information should ever be stored in a status report).
+The status view returns the last status event associated with the sessiontoken in the db. The intended use is for apps to periodically update status while running to allow for restarts or multi-session events. No processing of the status information is done server side so this can be used flexibly. Note that this is the only method an app (or any non-logged in user) can retrieve arbitrary data from the db and may reflect a security hole in some circumstances (i.e., no participant or private information should ever be stored in a status report).
 
 `/exp/report/012abc`
-The report ‘view’ is actually for all POST uploads that go into the db.  Tagging an event as ‘status’ makes the 
-content available for retrieval via the status view (but all imposes length constraints to avoid abuse of the db as an arbitrary file server). Any other tag is stored in the db and viewable through the web UI (for a logged in user). Typical tags will be ‘partial’ and ‘complete’ to denote where the app is in the process of administering the experiment (i.e., periodic partial uploads mean some data can be recovered if the participant doesn’t successfully complete the experiment).  No type checking or event type checking is enforced server side. As long as the data log is associated with a valid session token, any amount of data can be uploaded.
+The report ‘view’ is actually for all POST uploads that go into the db.  Tagging an event as ‘status’ makes the content available for retrieval via the status view (but all imposes length constraints to avoid abuse of the db as an arbitrary file server). Any other tag is stored in the db and viewable through the web UI (for a logged in user). Typical tags will be ‘partial’ and ‘complete’ to denote where the app is in the process of administering the experiment (i.e., periodic partial uploads mean some data can be recovered if the participant doesn’t successfully complete the experiment). No type checking or event type checking is enforced server side. As long as the data log is associated with a valid session token, any amount of data can be uploaded.
 
 The views designated as: experiment, tokens, data, download, study, are all browsed via the web UI for a user with an account starting from the main /exp/ page.
