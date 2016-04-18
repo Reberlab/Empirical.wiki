@@ -19,4 +19,35 @@ We anticipate four levels of users who will interact with Empirical:
 *Developers. In addition to being able to field experiments, a Developer would also be writing new javascript apps to run novel experiments.  This requires programming knowledge, but no server-side programming beyond what is provided by empirical.  Note that there are constraints for interacting with Empirical’s databases that are imposed by default even on Developers (e.g., data report cannot be deleted).
 *Sys admin.  The sys admin holds the keys to the server where Empirical is installed.  This provides global access to everything about Empirical’s implementation and the databases for all studies.  This level is used for developers of Empirical (although separate installations require somebody to have this level of access at least for installation).
 
+#### RCR Design Principles Behind Empirical 
+
+While designed for ease of access to online experimentation, the infrastructure of Empirical reflects an attempt to encourage adherence to good RCR across experiments through two simple principles.
+*Privacy.  All data are automatically solely associated with arbitrary session tokens that have no immediate connection to personal information.
+*Permanence.  There is no facility within Empirical for deleting records from the database.  Given the ease of scalable database systems, new experiments and studies can simply be added.  This avoids user error mistakes leading to accidental loss and also allows for the potential of highly transparent research as every initial pilot study leading up to a published report could be retrieved and examined if desired.
+
+##### Scalability and Data Formats
+
+Even before the advent of easily scalable cloud computing facilities, disk space and database systems have been built to easily accommodate datasets far larger than anything likely to be collected in a cognitive psychology laboratory.  An online database server can easily store and serve all the data collected across many years in one (or more) lab.
+
+Anticipating this design, information stored in the Empirical db is done on a session level.  That is, all the data records for an experimental session are stored as a single string of text.  For many designs, the string will be quite long (e.g., even 50-100k) if it captures all the potentially relevant events of the session as ours do.  This adds a small additional data processing cost that these logs need to be parsed before scoring and this will be done locally by experimenters (not on Empirical currently).  However, this approach allows for easily scalability to many experiments and studies, even if they each include detailed data logs.
+
+Beyond storage as text on Empirical, no impositions are made on data format used by individual experiment apps.  Raw text, JSON or XML formats are all stored equivalently.
+
+###### Transparency and Replicability 
+
+Online data collection creates an opportunity for research procedures that should broadly increase the reliability and transparency of social science research.  One big advantage is the ability to run studies with larger N’s and to easily immediately replicate interesting results.
+
+In addition, for traditional laboratory research, we rely entirely on Methods descriptions in published reports for attempts to replicate research.  For studies run online, we can do better.  The experimental app and configuration inputs can be directly provided to others who wish to replicate/extend published results.  Thus the process of replication can be as easy as supporting compensation for another group of online participants.
+
+The permanence of data collection also provides a unique resource for exposing data processing and handling from pilot data through published results.  Inclusion/exclusion criteria, data transformation and statistical models can all be made public.  This potentially greatly improves on best current practice of providing external access to already processed data.
+
+####### Future Development Directions 
+
+Things not currently build into Empirical that would likely need to be:
+*A system for app development, including version control and dependencies (especially for some general purpose .js functions we have build).  Storing the source code for the apps when experiments are run is probably another good piece of transparency.
+*Supporting app development with templates aimed for general purpose experiment development should be possible.  Many experiments have similar styles involving stimulus presentation and response.  Survey templates should also generally be easy.
+*It should be possible to build a data analysis backend, e.g. via R, that would allow preliminary or even final data analysis done on the server to make those processes as public as possible as well.  However, this involves both parsing the arbitrary data format files as well as being able to write arbitrarily complex analysis code.
+
+
+
 
