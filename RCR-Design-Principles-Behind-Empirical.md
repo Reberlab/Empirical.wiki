@@ -1,3 +1,0 @@
-While designed for ease of access to online experimentation, the infrastructure of Empirical reflects an attempt to encourage adherence to good RCR across experiments through two simple principles.
-* Privacy.  All data are automatically solely associated with arbitrary session tokens that have no immediate connection to personal information.
-* Permanence.  There is no facility within Empirical for deleting records from the database.  Given the ease of scalable database systems, new experiments and studies can simply be added.  This avoids user error mistakes leading to accidental loss and also allows for the potential of highly transparent research as every initial pilot study leading up to a published report could be retrieved and examined if desired.
