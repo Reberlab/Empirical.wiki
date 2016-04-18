@@ -114,12 +114,5 @@ The system administrator for the Empirical server has access to everything, incl
 One development path for Empirical is to include instructions and scripts for setting up individual servers for each laboratory that wants to use the system for online data collection (e.g., distributing the Empirical code through GitHub).  This can be done now, although it does require setting up the server, the DNS registration and an SSL security certificate to provide access to https (required by Amazon mTurk).  Each installation will have it’s own Sys Admin to manage and monitor the system.
 
 Another development path under exploration is to scale up the server infrastructure (done easily through cloud computing) to provide single-site access to a number of laboratories.  This will likely require some extensions (e.g., a security model that compartmentalizes experiments across individuals or labs) and possibly shifting to an internal db system that scales to large and rapid db access more effectively (currently we rely on SQlite for simplicity).
-
-
-
-
-
-
-
 
 
