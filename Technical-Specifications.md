@@ -34,9 +34,7 @@ This returns a view to the main page
 
 `/exp/group/012abc/345xyz` 012abc is a ‘grouptoken’ created for a group of HITs uploaded to amazon this view returns one of the sessions linked and marks it internally as assigned to workerId 345xyz. If this workerId is already assigned to one of the sessions, that session will be returned instead (which catches page refreshes or re-starts without giving that worker another session to start over in).
 
-Note: that the workerId is technically optional (the URL will match) although it’s probably a bad idea to use this         
-bad idea to use this option without the workerId because every URL refresh will use up a sessionToken in the group,  
-meaning you’ll run out.
+Note: that the workerId is technically optional (the URL will match) although it’s probably a bad idea to use this bad idea to use this option without the workerId because every URL refresh will use up a sessionToken in the group, meaning you’ll run out.
 
 `/exp/start/012abc` 012abs is a sessionToken that indicates that a participant has started the experiment. This view adds a ‘start’ event for this sessionToken in the datalog and returns the cfg file associated with that session.  This view is essentially mandatory as the first thing an exp app needs to do on launch.
 
