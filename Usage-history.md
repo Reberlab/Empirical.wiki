@@ -4,10 +4,10 @@ Using Empirical for a simple classroom experiment run online (2x2 design, memory
 Dec-Mar, 2016  
 Showcase task versions: SISL, SeVi & Falling Cat to share with collaborators
 
-Jan-Mar, 2016
+Jan-Mar, 2016  
 Used Empirical for running the aSISL study on mTurk. Gathered data on 45 participants over the course of about six weeks. Initially posted 2-3 HITs per assignment, as there were some bugs on the server end that needed to be worked out. Time to completion was variable--sometimes all three HITs would be completed within a day or two, sometimes it took longer. Data collection rate averaged about 10 per week once initial issues had been worked out. Filtering rate was ~15% (slightly high).  
 
-April-June, 2016
+April-June, 2016  
 Using Empirical for running psych 110 participants. Planning to run 51 subjects. Initial data collection is very slow--only 13 have completed the study over the first half of the quarter. Additionally, the filtering rate (for missed/extra responses) is quite high--nearly 50%.
 
 Falling Cat...  
