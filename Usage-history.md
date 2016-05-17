@@ -1,4 +1,4 @@
-05/17/16
+05/17/16  
 Ben posted 10 HITs for rb/ii data. 
 Cooking up the material took roughly 2 days.
 Several HITs were immediately accepted, though I'm seeing some odd behavior (restarting often, etc.).
