@@ -1,3 +1,9 @@
+05/17/16
+Ben posted 10 HITs for rb/ii data. 
+Cooking up the material took roughly 2 days.
+Several HITs were immediately accepted, though I'm seeing some odd behavior (restarting often, etc.).
+
+
 April-May, 2016  
 Using Empirical for a simple classroom experiment run online (2x2 design, memory test).  Needed a new experiment app, Memory205.html, which took 1-2 weeks to develop & test.  Tested in classroom with ~20 people on simultaneously without apparent problems.  Planning for ~70-100 data points collected over the weekend.  Also required extracting part of the Trivia app to run as an embedded delay task.
 
