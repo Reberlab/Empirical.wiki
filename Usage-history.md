@@ -1,7 +1,8 @@
 05/17/16  
 Ben posted 10 HITs for rb/ii data. 
 Cooking up the material took roughly 2 days.
-Several HITs were immediately accepted, though I'm seeing some odd behavior (restarting often, etc.).
+Several HITs were immediately accepted, though I'm seeing some odd behavior (restarting often, etc.).  
+**Update: 5/18/16: 9/10 HITs have been completed with high learning rates and low Non-responses.
 
 April-June, 2016  
 Using Empirical for running psych 110 participants. Planning to run 51 subjects. Initial data collection is very slow--only 13 have completed the study over the first half of the quarter. Additionally, the filtering rate (for missed/extra responses) is quite high--nearly 50%.  
