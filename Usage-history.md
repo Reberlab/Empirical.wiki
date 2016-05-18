@@ -3,17 +3,16 @@ Ben posted 10 HITs for rb/ii data.
 Cooking up the material took roughly 2 days.
 Several HITs were immediately accepted, though I'm seeing some odd behavior (restarting often, etc.).
 
+April-June, 2016  
+Using Empirical for running psych 110 participants. Planning to run 51 subjects. Initial data collection is very slow--only 13 have completed the study over the first half of the quarter. Additionally, the filtering rate (for missed/extra responses) is quite high--nearly 50%.  
 
 April-May, 2016  
-Using Empirical for a simple classroom experiment run online (2x2 design, memory test).  Needed a new experiment app, Memory205.html, which took 1-2 weeks to develop & test.  Tested in classroom with ~20 people on simultaneously without apparent problems.  Planning for ~70-100 data points collected over the weekend.  Also required extracting part of the Trivia app to run as an embedded delay task.
-
-Dec-Mar, 2016  
-Showcase task versions: SISL, SeVi & Falling Cat to share with collaborators
+Using Empirical for a simple classroom experiment run online (2x2 design, memory test).  Needed a new experiment app, Memory205.html, which took 1-2 weeks to develop & test.  Tested in classroom with ~20 people on simultaneously without apparent problems.  Planning for ~70-100 data points collected over the weekend.  Also required extracting part of the Trivia app to run as an embedded delay task.  
 
 Jan-Mar, 2016  
 Used Empirical for running the aSISL study on mTurk. Gathered data on 45 participants over the course of about six weeks. Initially posted 2-3 HITs per assignment, as there were some bugs on the server end that needed to be worked out. Time to completion was variable--sometimes all three HITs would be completed within a day or two, sometimes it took longer. Data collection rate averaged about 10 per week once initial issues had been worked out. Filtering rate was ~15% (slightly high).  
 
-April-June, 2016  
-Using Empirical for running psych 110 participants. Planning to run 51 subjects. Initial data collection is very slow--only 13 have completed the study over the first half of the quarter. Additionally, the filtering rate (for missed/extra responses) is quite high--nearly 50%.
+Dec-Mar, 2016  
+Showcase task versions: SISL, SeVi & Falling Cat to share with collaborators  
 
 Falling Cat...  
