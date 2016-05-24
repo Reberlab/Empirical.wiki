@@ -3,7 +3,7 @@ Ben posted 10 HITs for rb/ii data.
 Cooking up the material took roughly 2 days.
 Several HITs were immediately accepted, though I'm seeing some odd behavior (restarting often, etc.).  
 **Update: 5/18/16: 9/10 HITs have been completed with high learning rates and low Non-responses. Also, there were no Empirical or mTurk related issues. No one reached out to us or was unable to complete and submit the HITs.  
-**Update: 5/24/16: We've currently gathered 25 data points. No issues related to the Empirical pipeline (all issues had to do with the particular experiment code).
+**Update: 5/24/16: We've currently gathered 28 data points. No issues related to the Empirical pipeline (all issues had to do with the particular experiment code).
 
 April-June, 2016  
 Using Empirical for running psych 110 participants. Planning to run 51 subjects. Initial data collection is very slow--only 13 have completed the study over the first half of the quarter. Additionally, the filtering rate (for missed/extra responses) is quite high--nearly 50%.  
