@@ -8,7 +8,8 @@ Several HITs were immediately accepted, though I'm seeing some odd behavior (res
 *  Update: 5/31/16: Empirical is experiencing lag when trying to load the Consent data as well as navigating to /exp
 
 April-June, 2016  
-Using Empirical for running psych 110 participants. Planning to run 51 subjects. Initial data collection is very slow--only 13 have completed the study over the first half of the quarter. Additionally, the filtering rate (for missed/extra responses) is quite high--nearly 50%.  
+Using Empirical for running psych 110 participants. Planning to run 51 subjects. Initial data collection is very slow--only 13 (out of 51) have completed the study over the first half of the quarter. Additionally, the filtering rate (for missed/extra responses) is quite high--nearly 50%.
+* Update 6/9/16: Roughly 35% of participants completed the study in the last week. May want to include some sort of incentive for completing the study earlier in future. Ultimately, ~1/3 of participants ended up being filtered out.  
 
 April-May, 2016  
 Using Empirical for a simple classroom experiment run online (2x2 design, memory test).  Needed a new experiment app, Memory205.html, which took 1-2 weeks to develop & test.  Tested in classroom with ~20 people on simultaneously without apparent problems.  Planning for ~70-100 data points collected over the weekend.  Also required extracting part of the Trivia app to run as an embedded delay task.  
