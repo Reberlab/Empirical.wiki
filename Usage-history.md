@@ -1,6 +1,6 @@
 06/10/16  
 Kelsey posted 5 HITs on mTurk for Multi_SISL data. One day was spent editing cfg file generator to specified parameters (4 different sequences, 1 540 training block/1 540 test block each). Collection was initially slow, though once a larger set of HITs (10) had been posted, collection sped up rapidly.
-* Update 6/16/16: 57 HITs have been completed. Still a higher filtering rate than usual (~22%). In addition, two datasets have been incomplete, with no "complete" event logged on Empirical. Of these, one worker had trouble submitting through mTurk but the other did not. An additional worker got an error when trying to submit, but all of her data came through on Empirical.  
+* Update 6/16/16: 59 HITs have been completed. Still a higher filtering rate than usual (~22%). In addition, three datasets have been incomplete, with no "complete" event logged on Empirical. Of these, one worker had trouble submitting through mTurk but the other two did not. An additional worker got an error when trying to submit, but all of her data came through on Empirical.  
 
 05/17/16  
 Ben posted 10 HITs for rb/ii data. 
