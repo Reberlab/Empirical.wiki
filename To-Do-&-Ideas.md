@@ -4,6 +4,7 @@ To-Do
 * Allow for the editing of Groups to include / exclude cfgs as necessary
 * Allow for workerId -> Session tokens lookup.
 * It would be great to be able to download only new data (e.g., if you could put in a certain date and only get files that have come in after that date).
+* On restarts, the "complete" data file often doesn't have the trials that were completed before the restart.
 
 
 
