@@ -1,7 +1,8 @@
 06/10/16  
 Kelsey posted 5 HITs on mTurk for Multi_SISL data. One day was spent editing cfg file generator to specified parameters (4 different sequences, 1 540 training block/1 540 test block each). Collection was initially slow, though once a larger set of HITs (10) had been posted, collection sped up rapidly.
 * Update 6/16/16: 69 HITs have been completed. Still a higher filtering rate than usual (~22%). In addition, three datasets have been incomplete, with no "complete" event logged on Empirical. Of these, one worker had trouble submitting through mTurk but the other two did not. In another case, only 5 blocks were administered--there is a "complete" log but it only has five blocks of trials recorded. An additional worker got an error when trying to submit, but all of her data came through on Empirical.
-* Update 6/17/16: There was a further participant who had a "complete" event that did not contain the full data record. Oddly, there are the right number of "partial" uploads, each occuring ~5min apart (the length of a typical block), but the last four all contain the same data--nothing past block 5. 
+* Update 6/17/16: There was a further participant who had a "complete" event that did not contain the full data record. Oddly, there are the right number of "partial" uploads, each occuring ~5min apart (the length of a typical block), but the last four all contain the same data--nothing past block 5.  
+* Update 6/19/16: 79 HITS have been completed. No worker complaints, though another issue on the Empirical side. Three workers were given the same cfg, despite 25 currently available cfgs and the study not allowing the same cfg to be handed out twice.
 
 05/17/16  
 Ben posted 10 HITs for rb/ii data. 
