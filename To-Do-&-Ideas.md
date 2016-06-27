@@ -21,6 +21,7 @@ Given that interactions with Empirical from the apps seems to risk running slowl
 
 
 *App UI:* App initialization can be simplified to one call rather than the group/start/config sequence currently used.  All calls will come from a group token with an optional workerid (userid/name).  This 'start' call will return a 3-section XML file:
+
     <Empirical:session> sessionToken </Empirical:session>
     <Empirical:workerid> workerid </Empirical:workerid>
     <Empirical:config> [config.txt] </Empirical:config>
@@ -31,6 +32,7 @@ Note that I'm leaving the consent form out of this block and it will require ano
 
 
 *Data files:* Upload will be as is currently based on a raw text file associated with a sessiontoken.  However, it will be stored in the database as an XML object will the following format
+
     <Empirical:private> [workerid, IP address, source] </Empirical:private>
     <Empirical:config> [contents of the cfg file> </Empirical:config>
     <Empirical:datalog> [uploaded data] </Empirical:datalog>
