@@ -8,8 +8,9 @@ However, any restart requires looking up the workerid to see if they have alread
 
 Options for workerid tracking:
 
-    1 Create a participant table that links to all the data and experiments that participant has been in.  I had initially avoided this approach because it feels like it exposes individual identification information too directly.
-    1 The participant list string already in the Study object could be structured to link the session token of that participant so that if a participant is identified as returning, we immediately have the related session token.
+1 Create a participant table that links to all the data and experiments that participant has been in.  I had initially avoided this approach because it feels like it exposes individual identification information too directly.
+
+1 The participant list string already in the Study object could be structured to link the session token of that participant so that if a participant is identified as returning, we immediately have the related session token.
 
 The advantage of the second option is that we get all we need about returning participants in a single db call to the Study object.  However, the participant string list would then be somewhat complexly formatted meaning there are chances for things to go wrong (but we need some admin views with check/edit/correct functions anyway).
 
