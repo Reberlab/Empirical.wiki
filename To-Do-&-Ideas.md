@@ -14,6 +14,7 @@ The advantage of the second option is that we get all we need about returning pa
 
 The advantage of the first option is that we want to be able to find a participant's data based on workerid when questions come up.  This could be figured out from organization like option 2 with a little work thought (and this function is probably not super common so it's ok if it is a bit slow).
 
+Note: there's an interaction between restart/repeat that is going to require a new view function.  If participants are allowed to repeat the study, there can be two different states at launch -- the existing session token for that participant could be partial or complete and there is no immediate way to tell.  The app can make a 'status' request and then determine if the correct action is to continue an existing session (e.g., browser refresh) or start over with a new session.  But to start over, we need the apps to be able to request a session token in a 'force new' mode that does not return the same session token as previously used.
 
 -----
 
