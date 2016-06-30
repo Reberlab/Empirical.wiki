@@ -1,6 +1,23 @@
 On this page we can submit new ideas for Empirical, and keep a relevant To-Do list.
 
 Redesign UI/DB -- June/July 2016
+
+EDIT: 6/30/16.  I was thinking the 'recycle' option was none/recycle/continue, but I think it is really binary yes/no and how to handle the 'recycle/continue' option has to be done at the app level (e.g., multi-day apps will probably handle this differently than an experiment aimed for one session but for which the user has reloaded their browser).
+
+However, any restart requires looking up the workerid to see if they have already started the experiment.  We have this currently disabled due to performance problems.  The current method requires a large number of database calls the get all the data records from all the related sessions to look for the workerid information in a data record.  Now that we know that database calls get slow as the db grows, we need to make this process more efficient.
+
+Options for workerid tracking:
+1. Create a participant table that links to all the data and experiments that participant has been in.  I had initially avoided this approach because it feels like it exposes individual identification information too directly.
+1. The participant list string already in the Study object could be structured to link the session token of that participant so that if a participant is identified as returning, we immediately have the related session token.
+
+The advantage of the second option is that we get all we need about returning participants in a single db call to the Study object.  However, the participant string list would then be somewhat complexly formatted meaning there are chances for things to go wrong (but we need some admin views with check/edit/correct functions anyway).
+
+The advantage of the first option is that we want to be able to find a participant's data based on workerid when questions come up.  This could be figured out from organization like option 2 with a little work thought (and this function is probably not super common so it's ok if it is a bit slow).
+
+
+-----
+
+
 *Database:* Create an Experiment object (table) that will replace TokenGeneration.  Link to a Study object will now be required to be linked.  All interaction with Empirical will be through a groupToken created with an associated with the Experiment object.
 
 This forces a more natural hierarchy: Study -> Experiment -> Session (expecting multiple Sessions in an Experiment, multiple Experiments in a Study).
