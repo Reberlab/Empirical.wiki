@@ -2,7 +2,8 @@ Looking down the road, we are going to need ways to mark up data records.  One i
 
 Once we've realized we need to use a markup system, it makes sense to use the same system to reduce the server load of apps running experiments.  So now, a single 'start' call prepares an app to run the experiment and produces an formatted return containing the sessionToken, consentForm JSON and configuration file.
 
-We are defining the following XML format tags for organizing both config and data communications.  
+We are defining the following XML format tags for organizing both config and data communications.
+
     <Empirical:session>      -- wraps the session Token
     <Empirical:config>       -- wraps the configuration file content
     <Empirical:consent>      -- wraps the JSON that holds the consent form
@@ -13,10 +14,12 @@ We are defining the following XML format tags for organizing both config and dat
 Note that we are using a namespaced XML format to try to avoid any collisions with content the apps themselves might use for configuration or data records -- but it will probably be safer/recommended to still use JSON or raw text for those.
 
 Requesting configuration information now works as follows (July 2016).  Two possible versions of the app call to start are:
+
     /<server>/exp/start/xxxgroupTokenxxx
     /<server>/exp/start/xxxgroupTokenxxx/xxxworkerIdxxx
 
 Return will be:
+
     <root xmlns:Empirical="https://www.reberlab.org/">
     <Empirical:session> sessionToken </Empirical:session>
     <Empirical:workerid> workerid </Empirical:workerid>
@@ -33,6 +36,7 @@ Note that workerid is handled a little differently than previously.  If provided
 Relatedly, the option to 'prompt' for information to be used for participant information (e.g., SONA number) now has to be placed in the URL since this information is needed before server communication starts (specifically, we can no longer wait until seeing the config file to see if a prompt flag is set).  As a result both 'demo' and 'prompt' are reserved tokens for the URL and/or values for the workerid variable.
 
 Data upload will work just as before with the experiment app using the 'report' option to send unparsed text to store in the server.  However, this report will now be wrapped in XML tags for storage as follows:
+
     <root xmlns:Empirical="https://www.reberlab.org/">
     <Empirical:privatedata> workerid and ip address of client </Empirical:privatedata>
     <Empirical:config> Copy of config file at data collection </Empirical:config>
