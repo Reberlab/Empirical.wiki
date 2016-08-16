@@ -6,6 +6,8 @@ Kelsey posted 5 HITs on mTurk for Multi_SISL data. One day was spent editing cfg
 * Update 6/21/16: All 84 HITs posted up to this point have been completed. With the data collection issues, 79 had complete datasets. Of these, 18 were filtered (still around 22%).
 * Update 7/2/16: Now collecting data for the longer test version. So far, 15 HITs have been completed. Two workers had refresh-related issues (one got an error message, the other had the task start without him actually responding). An additional worker somehow submitted the HIT without any data coming in (0 trials complete according to mTurk, no record on Empirical). Again, there was one session token that was given out to three different workers.
 * Update 7/3/16: 27 HITs have been completed. Two workers complained about very slow load times (>5min). Two HITs were submitted with a record of completing all trials on mTurk, but nothing beyond a "start" event on Empirical.
+* Update 8/9/16: New HITs posted following major updates to Empirical.
+* Update 8/16/16: 23 HITs have been completed with the new version of Empirical. Only one issue with missing data records--nothing beyond a "start" event. No other technical issues reported by workers.
 
 05/17/16  
 Ben posted 10 HITs for rb/ii data. 
