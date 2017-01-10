@@ -59,6 +59,7 @@ The url can also contain a 'prompt' note which leads to a js pop-up box for ente
 *main()* turns execution over to *preload_draw()* which is a canvas draw loop function that cycles while the Empirical handshaking is carried out over https.
 
 The hand shaking sequence in preload_draw is something like:
+
     ServerHelper.start_request();
     parse_config();
     load_images();
