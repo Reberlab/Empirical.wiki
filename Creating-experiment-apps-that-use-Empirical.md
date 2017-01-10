@@ -12,7 +12,8 @@ It should look something like this:
 
     function main() {
         var url=document.URL;
-        var params=ServerHelper.empirical_start(url); // function in server.js to set up everything
+        // function in server.js to set up everything
+        var params=ServerHelper.empirical_start(url); 
 
         if (ServerHelper.fatal_error) {
             terminate(ServerHelper.error);
@@ -36,7 +37,7 @@ It should look something like this:
         }
     }
 
-ServerHelper.js needs to be loaded as a <script>.  This provides all the basic Empirical handshaking functions.
+ServerHelper.js needs to be loaded as a \<script\>.  This provides all the basic Empirical handshaking functions.
 
 *cfg* is often used as a dictionary object that holds all the configuration information generally needed by the app.  The name is not required but is used in most existing apps.
 
