@@ -1,21 +1,28 @@
-Organizing my thoughts while redoing the Study/Experiment/Session model structure...
+(Updated July 2018)
 
-Basic functionality we need:
+**Creating a new 'Experiment'**
 
-**Creating a new Experiment**
+Empirical has three levels of representation for experiment information: Study, Experiment & Session.  These are hierarchical.  A Study is a group of Experiments, an Experiment is a group of Sessions.
 
-Method 1: Create a .zip file containing the cfgs and stimulus images offline to copy in via the Uploader app.  But first, you'll need to create a new, blank Study object through the web UI (if you don't have an existing Study to group the new Experiment with).  Study objects contain (1) name of the study, (2) the applet to be used (we will be requiring all Experiments in a Study to use the same applet, but that's normal, I think) and (3) consent form (currently editable, so it can be left blank initially).  The Uploader app should then trigger creation of a new Experiment object, linked to the specified Study, and allow you to set the conditional variables (recycle, None/Restart/Continue; unique_id required).  I don't think we need to specify the number of sessions to include any longer, defaulting to 'add all' should almost always be correct.  Limiting the number of participants to run can/is done a the HIT posting level and there's no need to risk these numbers getting out of sync.
+A Session means a configuration file ('config file', '.cfg') on Empirical.  When the experiment app runs, it requests a configuration file from the server that contains trial and condition information.  Upon completion, the data uploaded is associated with this session record in the db.
 
-Method 2: For some simple studies with minimal cfg information, it might be useful to just edit them by hand, so you won't use the Uploader.  In this case, you (if needed) create the Study object, then create a blank Experiment object where you link the Study and set the other variables.  This will create an Experiment with a blank list of sessions, which you'll have to populate with 'Edit Experiment/Session' methods below.
+An Experiment is a group of config files.  These will be given out in a random order each time the experiment app is run (and requests one). If you have fewer cfg files than the number of participants you plan to run, turn on the 'recycle' option and after each one is given out, it will start over and use the ones least recently used.  This is currently the most common way to run experiments and produces reasonably even balanced across things like trial orders (n.b., there is no way currently to preferentially recycle cfg files that were started but not completed).
 
-I was thinking it might be possible to want do have a third method where a new experiment is derived from an existing experiment, but maybe that's not common.  We will likely often want to add/modify conditions in an experiment that will likely get done through the add/restrict mechanism.  But since the Experiment object is designed to have a stable URL to allow mTurk to filter participants who try to re-participate, I'm not sure we'll ever be creating a new experiment just like an old one and allowing the prior participants back in.
+A Study is a group of Experiments that use the same experiment app and are linked to the same IRB protocol.  In this organization, Experiments can be follow-ups to each other, or rounds of data collection, or even pilot studies with minor parameter tweaks.  When you Create a Study on Empirical, you'll need a name for the study, name of the app that will run the experiment and a JSON formatting consent object to include.  These can be edited later if you change them.  The JSON formatted consent form is often the trickiest to construct.  It looks like this:
 
-**Edit Experiment/Session**
+``{"consent_form": {"Title of Research Study": "Expertise in Skill Learning", "Investigator": "Paul J. Reber, Ph.D", "Demonstration version": "But your data may still be saved and/or analyzed"}}``
 
-Use 1: Setting up the config files by hand.  The Edit Session functionality should require a link to an Experiment (previously, sessions could be 'orphans' but we aren't allowing this any longer).  We'll need a on option to start from blank cfg and create, edit existing cfg (changing only cfg text), and also some sort of 'copy from' an existing cfg -- this last option is a little trickier to implement (how important is it?).  For any of the options that create a new cfg, it should automatically be added to the front of the Experiment session token list.  And this is where the 'limit sessions' can get more complicated.  How flexibly do we need to allow for the session token list to be edited?  There is definitely a risk here of making the UI hard/error-prone to allow for maximum flexibility.
+When parsed (by the app), this creates a variable called 'consent_form' that is an object with a set of index/value pairs (similar to a dict in Python) that us typically rendered as an HTML table (by the app) with an 'I Consent' button to be provided by the participant.
 
-Use 2: Changing Experiment parameters.  The experiment name and configuration parameters should be editable.  Maybe allow the limit sessions variable to be editable here?  Allowing editing the actual session list string seems dangerous.
+Creating an Experiment is most commonly done by uploading a .zip file that has a bunch of .cfg files an optionally some image files the app will be looking for when it runs (stimulus or instruction images typically).  The upload is done through the filer part of Empirical that sorts out the files by type.  At upload, you also set the conditional variables (recycle, None/Restart/Continue; unique_id required).  I don't think we need to specify the number of sessions to include any longer, defaulting to 'add all' should almost always be correct.  Limiting the number of participants to run can/is done a the HIT posting level and there's no need to risk these numbers getting out of sync.
 
-(Use 3: Duplicate current cfgs.  We have this currently, but I think it is subsumed by the 'recycle' option.)
+You can also create the Experiment object by hand and potentially also the cfg files manually as well.
+
+Creating the experiment creates a URL to connect to the experiment that will be a link to the Empirical installation, the name of the app to run and a unique arbitrary string to identify the experiment (called a 'group token' internally to reference the group of sessions).  The link can be given/sent to participants or used to create an mTurk HIT for the study.
+
+
+
+
+
 
 
